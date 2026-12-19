@@ -8,7 +8,7 @@ Rails.application.routes.draw do
       delete "logout", to: "sessions#destroy"
 
       get "wallet", to: "wallets#me"
-      resources :wallets, only: [:show]
+      resources :wallets, only: [ :show ]
 
       post "transactions/credit", to: "transactions#credit"
       post "transactions/debit", to: "transactions#debit"

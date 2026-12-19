@@ -100,13 +100,13 @@ class ApiV1FlowTest < ActionDispatch::IntegrationTest
     fake_http.define_singleton_method(:request) do |req|
       res = Net::HTTPOK.new("1.1", "200", "OK")
       data = case req.uri.query
-             when "Identifier=TCS"
-               [{ "symbol" => "TCS", "lastPrice" => 3850.5 }]
-             when "Identifier=TCS%2CINFY"
-               [{ "symbol" => "TCS", "lastPrice" => 3850.5 }, { "symbol" => "INFY", "lastPrice" => 1520.0 }]
-             else
-               [{ "symbol" => "TCS" }, { "symbol" => "INFY" }, { "symbol" => "HDFC" }]
-             end
+      when "Identifier=TCS"
+               [ { "symbol" => "TCS", "lastPrice" => 3850.5 } ]
+      when "Identifier=TCS%2CINFY"
+               [ { "symbol" => "TCS", "lastPrice" => 3850.5 }, { "symbol" => "INFY", "lastPrice" => 1520.0 } ]
+      else
+               [ { "symbol" => "TCS" }, { "symbol" => "INFY" }, { "symbol" => "HDFC" } ]
+      end
       res.instance_variable_set(:@body, data.to_json)
       res.instance_variable_set(:@read, true)
       res
@@ -142,4 +142,3 @@ class ApiV1FlowTest < ActionDispatch::IntegrationTest
     end
   end
 end
-

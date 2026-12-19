@@ -41,7 +41,7 @@ class LatestStockPriceTest < ActiveSupport::TestCase
   end
 
   test "price fetches a single stock with RapidAPI headers" do
-    payload = [{ "symbol" => "TCS", "lastPrice" => 3850.5 }].to_json
+    payload = [ { "symbol" => "TCS", "lastPrice" => 3850.5 } ].to_json
 
     with_mocked_http(status_code: 200, body: payload) do |get_req|
       result = LatestStockPrice.price("tcs")
@@ -69,14 +69,14 @@ class LatestStockPriceTest < ActiveSupport::TestCase
     end
 
     with_mocked_http(status_code: 200, body: payload) do |get_req|
-      result = LatestStockPrice.prices(["TCS", "INFY"])
+      result = LatestStockPrice.prices([ "TCS", "INFY" ])
       assert_equal 2, result.size
       assert_equal "Identifier=TCS%2CINFY", get_req.call.uri.query
     end
   end
 
   test "price_all fetches all stocks without query params" do
-    payload = [{ "symbol" => "TCS" }, { "symbol" => "INFY" }, { "symbol" => "HDFC" }].to_json
+    payload = [ { "symbol" => "TCS" }, { "symbol" => "INFY" }, { "symbol" => "HDFC" } ].to_json
 
     with_mocked_http(status_code: 200, body: payload) do |get_req|
       result = LatestStockPrice.price_all
@@ -112,4 +112,3 @@ class LatestStockPriceTest < ActiveSupport::TestCase
     end
   end
 end
-

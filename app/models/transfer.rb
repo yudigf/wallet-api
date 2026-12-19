@@ -14,4 +14,3 @@ class Transfer < Transaction
     end
   end
 end
-

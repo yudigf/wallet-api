@@ -60,4 +60,3 @@ class WalletableAndWalletTest < ActiveSupport::TestCase
     assert_nil User.authenticate_by_token(token)
   end
 end
-

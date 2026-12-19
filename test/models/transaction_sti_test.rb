@@ -61,4 +61,3 @@ class TransactionStiTest < ActiveSupport::TestCase
     assert_match(/exceeds available balance/, overdraft.errors[:amount].first)
   end
 end
-

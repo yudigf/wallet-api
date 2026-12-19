@@ -5,4 +5,3 @@ module LatestStockPrice
 
   VERSION = Version::STRING
 end
-

@@ -68,4 +68,3 @@ class WalletTransactionServiceTest < ActiveSupport::TestCase
     assert_match(/ORDER BY "wallets"\."id" ASC/i, lock_query)
   end
 end
-

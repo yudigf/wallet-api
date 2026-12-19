@@ -8,4 +8,3 @@ module Walletable
     delegate :balance, to: :wallet, allow_nil: true
   end
 end
-

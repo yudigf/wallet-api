@@ -34,4 +34,3 @@ module LatestStockPrice
     end
   end
 end
-

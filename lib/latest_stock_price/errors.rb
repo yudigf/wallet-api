@@ -25,4 +25,3 @@ module LatestStockPrice
   InvalidResponseError = Errors::InvalidResponseError
   RequestError = Errors::RequestError
 end
-
