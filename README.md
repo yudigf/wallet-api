@@ -59,19 +59,19 @@ erDiagram
 
     TRANSACTIONS {
         bigint id PK
-        string type "STI: Credit | Debit | Transfer"
-        decimal amount "precision 15, scale 2"
-        bigint source_wallet_id FK "nullable (nil for Credit)"
-        bigint target_wallet_id FK "nullable (nil for Debit)"
+        string type
+        decimal amount
+        bigint source_wallet_id FK
+        bigint target_wallet_id FK
         datetime created_at
         datetime updated_at
     }
 
-    USERS ||--|| WALLETS : "has_one (polymorphic)"
-    TEAMS ||--|| WALLETS : "has_one (polymorphic)"
-    STOCKS ||--|| WALLETS : "has_one (polymorphic)"
-    WALLETS ||--o{ TRANSACTIONS : "source_wallet (outgoing)"
-    WALLETS ||--o{ TRANSACTIONS : "target_wallet (incoming)"
+    USERS ||--|| WALLETS : has_one
+    TEAMS ||--|| WALLETS : has_one
+    STOCKS ||--|| WALLETS : has_one
+    WALLETS ||--o{ TRANSACTIONS : outgoing
+    WALLETS ||--o{ TRANSACTIONS : incoming
 ```
 
 ---
